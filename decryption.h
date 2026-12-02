@@ -1,0 +1,8 @@
+//
+// Created by Kasmo o on 02.12.2026.
+//
+
+#ifndef LABO_06_CESARCODE_DECRYPTION_H
+#define LABO_06_CESARCODE_DECRYPTION_H
+
+#endif //LABO_06_CESARCODE_DECRYPTION_H
