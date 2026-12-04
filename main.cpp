@@ -1,47 +1,46 @@
 #include <iostream>
 #include <fstream>
-
-void readFile();
-void encrypt();
-std::string decrypt();
+#include "decryption.h"
+#include "encryption.h"
 
 int main() {
 
+    // Count the index in ascii
+    int key = 3;
+    const std::string clear = "clair.txt";
+    const std::string encrypt = "chiffre.txt";
+    const std::string decrypt = "dechiffre.txt";
 
-
-    //TODO: Ask the user wether he wants to encrypt or decrypt
-
-    // TODO: read the file
-
-    // Count the index in ascii from a
-            // A = 65 / a = 97
-    int key = 0;
-    std::string clear = "clair.txt";
-    std::string encrypt = "chiffre.txt";
-    std::string decrypt = "dechiffre.txt";
 
     try {
-        if (key > 0 && key < 25) {
+        if (key > 0 && key <= 25) {
             // encryption()
             try {
-                // call encryption()
                 std::cout << "Texte chiffré enregistré dans chiffre.txt." << std::endl;
             }catch (std::runtime_error& error) {
-                std::cout << "Erreur : " << error.what() << std::endl;
+                std::cerr << "Erreur : " << error.what() << std::endl;
             }
 
             // decryption()
             try {
-                // call decryption
+                decryption(key, encrypt, decrypt);
                 std::cout << "Texte déchiffré enregistré dans dechiffre.txt." << std::endl;
             }catch (std::runtime_error& error) {
-                std::cout << "Erreur : " << error.what() << std::endl;
+                std::cerr << "Erreur : " << error.what() << std::endl;
             }
         }
+        // Case key = 0 no changes
+        else if (key == 0){
+            std::cout << "Clé nulle : aucun fichier de sortie produit." << std::endl;
+        }
+        // Case outside the range
         else {
             throw std::invalid_argument("Invalid key");
         }
+
     }catch (std::invalid_argument& error) {
-        std::cout << "Erreur : " << error.what() << std::endl;
+        std::cerr << "Erreur : " << error.what() << std::endl;
     }
+
+    return EXIT_SUCCESS;
 }

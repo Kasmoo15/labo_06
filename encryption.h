@@ -5,4 +5,6 @@
 #ifndef LABO_06_CESARCODE_ENCRYPTION_H
 #define LABO_06_CESARCODE_ENCRYPTION_H
 
+void encryption(int key);
+
 #endif //LABO_06_CESARCODE_ENCRYPTION_H
