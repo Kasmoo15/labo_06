@@ -1,12 +1,13 @@
 #include <iostream>
 #include <fstream>
+#include <string>
 #include "decryption.h"
 #include "encryption.h"
 
 int main() {
 
     // Count the index in ascii
-    int key = 3;
+    int key = 10 / 3;
     const std::string clear = "clair.txt";
     const std::string encrypt = "chiffre.txt";
     const std::string decrypt = "dechiffre.txt";
@@ -16,6 +17,7 @@ int main() {
         if (key > 0 && key <= 25) {
             // encryption()
             try {
+                encryption(key, encrypt, clear);
                 std::cout << "Texte chiffré enregistré dans chiffre.txt." << std::endl;
             }catch (std::runtime_error& error) {
                 std::cerr << "Erreur : " << error.what() << std::endl;

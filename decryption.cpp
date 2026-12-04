@@ -1,6 +1,6 @@
-#include "decryption.h"
 #include <fstream>
 #include <string>
+#include "decryption.h"
 
 void decryption(int key, const std::string& encryptedFileName, const std::string& decryptedFileName){
 
